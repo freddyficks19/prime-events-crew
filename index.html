@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prime Events Crew</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="top"><div><h1>Prime Events Crew</h1><p class="tag">The people who make the show happen</p><p id="status" role="status">Loading your freelancers…</p></div>
+<button class="primary" id="add" disabled>Add freelancer</button></div>
+<div class="bar">
+<input id="q" type="search" placeholder="Search name, role, city or notes" aria-label="Search">
+<select id="avail" aria-label="Availability"><option value="">Any availability</option><option>Available</option><option>Booked</option><option>Unavailable</option></select>
+<select id="sort" aria-label="Sort by"><option value="name">Name A to Z</option><option value="rating">Highest rated</option><option value="rate">Lowest day rate</option></select>
+</div>
+<div class="chips" id="chips"></div>
+<ul id="list"></ul>
+</main>
+<dialog id="dlg">
+<form id="f">
+<label>Full name<input name="name" required></label>
+<label>Role<select name="role"></select></label>
+<label>Phone<input name="phone" type="tel"></label>
+<label>Email<input name="email" type="email"></label>
+<label>City<input name="city"></label>
+<label>Day rate (R)<input name="rate" type="number" min="0"></label>
+<label>Availability<select name="avail"><option>Available</option><option>Booked</option><option>Unavailable</option></select></label>
+<label>Your rating<select name="rating"><option value="">Not rated</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+<label>Notes (skills, past events)<textarea name="notes" rows="3"></textarea></label>
+<p id="err" role="alert"></p>
+<div class="actions">
+<button class="primary">Save freelancer</button>
+<button type="button" id="cancel">Cancel</button>
+<button type="button" id="del">Delete</button>
+</div>
+</form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
