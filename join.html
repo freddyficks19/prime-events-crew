@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Prime Events Crew</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main style="max-width:560px">
+<div class="top"><div><h1>Join our crew</h1><p>Send Prime Events your details.</p></div></div>
+<form id="f" style="margin-top:16px">
+<label>Full name<input name="name" required maxlength="100"></label>
+<label>Role<select name="role"><option>Sound</option><option>Lighting (LX)</option><option>AV / Video</option><option>Stage crew</option><option>Rigging</option><option>Event coordinator</option><option>Host / Promoter</option><option>Catering</option><option>Photography</option><option>Security</option><option>Other</option></select></label>
+<label>Phone<input name="phone" type="tel" required maxlength="20"></label>
+<label>Email<input name="email" type="email" maxlength="100"></label>
+<label>City<input name="city" maxlength="60"></label>
+<label>Day rate (R)<input name="rate" type="number" min="0"></label>
+<label>Skills and experience<textarea name="notes" rows="3" maxlength="800"></textarea></label>
+<label>CV (PDF, up to 5 MB)<input id="cv" type="file" accept="application/pdf" required></label>
+<label>Portfolio link<input name="portfolio" type="url" placeholder="https://" maxlength="300"></label>
+<input name="website" tabindex="-1" autocomplete="off" hidden>
+<label><input type="checkbox" required style="width:auto;min-height:0"> I agree that Prime Events may store these details to contact me about work.</label>
+<button class="primary">Send request</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<script>
+const URL_FROM_GOOGLE="https://script.google.com/macros/s/AKfycbx3PCwzHea8HMVqj2yYypN47Xzi0ETRVH2Ck0nVSR2YoejbqWk_lZBpqfnM5CtMFkV0/exec";
+const f=document.getElementById("f"), msg=document.getElementById("msg");
+f.onsubmit=async e=>{
+  e.preventDefault();
+  const file=document.getElementById("cv").files[0];
+  if(file.size>5*1024*1024){msg.textContent="Your CV is over 5 MB. Choose a smaller PDF.";return}
+  const b=f.querySelector("button");b.disabled=true;msg.textContent="Sending…";
+  try{
+    const data=new URLSearchParams(new FormData(f));
+    data.set("cv",await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result.split(",")[1]);fr.onerror=no;fr.readAsDataURL(file)}));
+    const r=await fetch(URL_FROM_GOOGLE,{method:"POST",body:data});
+    if(!(await r.json()).ok)throw 0;
+    f.reset();msg.textContent="Thank you. Your request was sent.";
+  }catch{msg.textContent="Your request didn’t send. Please try again."}
+  b.disabled=false;
+};
+</script>
+</body>
+</html>
